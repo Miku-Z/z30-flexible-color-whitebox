@@ -42,13 +42,26 @@ python np3_to_yf4.py "preset.NP3" -o "output.YF4"
 python np3_to_yf4.py "preset.NP3" -o "output.YF4" --no-joint
 ```
 
-### 2. Export 33³ `.cube` 3D LUT from `.NP3`
+### 2. Convert `.NP3` to `.cube` 3D LUT (17³ / 33³ / 65³)
+
+```bash
+# Single file (default 33^3, outputs preset.cube next to input)
+python np3_to_cube.py "preset.NP3"
+
+# Custom output path & 65^3 high-precision LUT
+python np3_to_cube.py "preset.NP3" -o "output_65.cube" --size 65
+
+# Batch convert a whole folder of .NP3 presets
+python np3_to_cube.py "./presets/" -o "./luts/" --size 33
+```
+
+Or via Python API:
 
 ```python
 from pathlib import Path
 import whitebox_fc as wb
 
-cube_text = wb.np3_to_cube_text_whitebox(
+cube_text, cube33, info = wb.np3_to_cube_text_whitebox(
     Path("preset.NP3"),
     title="MyPreset",
     apply_cam2nx=False,
@@ -63,6 +76,7 @@ Path("output.cube").write_text(cube_text, encoding="utf-8")
 ├── assets/
 │   └── kaiji_fc_assets.npz   # Precomputed working-space & CLUT calibration tables
 ├── whitebox_fc.py            # Pure-Python/NumPy Flexible Color white-box engine
+├── np3_to_cube.py            # Standalone .NP3 -> .cube 3D LUT CLI (17^3 / 33^3 / 65^3, batch)
 ├── np3_to_yf4.py             # Direct .NP3 -> 1KB .YF4 compiler with joint optimizer
 ├── requirements.txt
 ├── LICENSE                   # MIT Non-Commercial License (MIT-NC)
