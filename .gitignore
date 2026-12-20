@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.cube
+*.YF4
+*.yf4
+*.tif
+*.tiff
+*.NEF
+*.nef
+.DS_Store
