@@ -79,10 +79,10 @@ Path("output.cube").write_text(cube_text, encoding="utf-8")
 ├── np3_to_cube.py            # Standalone .NP3 -> .cube 3D LUT CLI (17^3 / 33^3 / 65^3, batch)
 ├── np3_to_yf4.py             # Direct .NP3 -> 1KB .YF4 compiler with joint optimizer
 ├── requirements.txt
-├── LICENSE                   # MIT Non-Commercial License (MIT-NC)
+├── LICENSE                   # GNU General Public License v3.0 (GPL-3.0)
 └── README.md
 ```
 
 ## License
 
-Licensed under the **MIT Non-Commercial License (MIT-NC)**. See [LICENSE](LICENSE) for details.
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE) for details.
